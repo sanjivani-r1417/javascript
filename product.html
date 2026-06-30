@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product List</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #8f3dc9;
+            text-align: center;
+        }
+
+        h1{
+            color: #333;
+        }
+
+        button{
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        button:hover{
+            background-color: #0056b3;
+        }
+
+        #container{
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card{
+            width: 250px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            padding: 15px;
+        }
+
+        .card img{
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            border-radius: 5px;
+        }
+
+        .card h2{
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .price{
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Product List</h1>
+
+    <button onclick="getProduct()">Show Products</button>
+
+    <div id="container"></div>
+
+    <script>
+
+        let card = document.getElementById("container");
+
+        let product = [
+        {
+            pname:"Lipstick",
+            cname:"Matte",
+            price:2000,
+            img:"https://png.pngtree.com/png-vector/20241009/ourlarge/pngtree-pink-lipsticks-isolated-png-image_14020419.png"
+        },
+        {
+            pname:"Blush",
+            cname:"Lakme",
+            price:1500,
+            img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOiFr3KmzYnVvHDY0rEeq9-zKvVmSj1b_HFQ&s"
+        },
+        {
+            pname:"Foundation",
+            cname:"Lakme",
+            price:4500,
+            img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1xwKyHQ8pD0MQT_VLfssunMc8MxuG1MFNHA&s"
+        },
+        {
+            pname:"Hair Serum",
+            cname:"Joy",
+            price:8500,
+            img:"https://img.magnific.com/free-vector/night-cosmetic-serum-face-skin-care_88138-74.jpg"
+        }
+        ];
+
+        function getProduct(){
+
+            card.innerHTML = "";
+
+            product.forEach((val)=>{
+
+                card.innerHTML +=`
+                <div class="card">
+                    <img src="${val.img}" alt="${val.pname}">
+                    <h2>${val.pname}</h2>
+                    <p><b>Company:</b> ${val.cname}</p>
+                    <p class="price">₹${val.price}</p>
+                </div>`;
+            });
+        }
+
+    </script>
+
+</body>
+</html>

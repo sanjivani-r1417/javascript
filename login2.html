@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Login with OTP</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, purple, hotpink);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container{
+            background: white;
+            width: 350px;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 0 15px gray;
+        }
+
+        h2{
+            color: rgb(248, 105, 129);
+        }
+
+        input{
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid purple;
+            border-radius: 5px;
+        }
+
+        button{
+            background: purple;
+            color: rgb(50, 196, 212);
+            border: none;
+            padding: 10px 20px;
+            margin-top: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background: hotpink;
+        }
+
+        #otpSection{
+            display: none;
+        }
+
+        #timer{
+            color: rgb(60, 240, 126);
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Login Form</h2>
+
+        <input type="text" id="user" placeholder="Enter Username">
+        <br>
+
+        <input type="password" id="pass" placeholder="Enter Password">
+        <br>
+
+        <button onclick="login()">Login</button>
+
+        <div id="otpSection">
+
+            <h3>Enter OTP</h3>
+
+            <input type="text" id="otpInput" placeholder="Enter OTP">
+            <br>
+
+            <button onclick="verifyOTP()">Verify OTP</button>
+
+            <p>Time Left: <span id="timer">01:00</span></p>
+
+        </div>
+
+    </div>
+
+    <script>
+        let username = "sanjivaniruturaj"
+        let password = "1417"
+
+        let generatedOTP
+        let timeLeft = 60
+        let timer
+
+        function login(){
+
+            let user = document.getElementById("user").value
+            let pass = document.getElementById("pass").value
+
+            if(user === username && pass === password)
+            {
+
+                alert("Login Successful")
+
+                generatedOTP = Math.floor(1000 + Math.random() * 9000)
+
+                alert("Your OTP is: " + generatedOTP)
+
+                document.getElementById("otpSection").style.display = "block"
+
+                startTimer()
+
+            }
+            else
+            {
+                alert("Incorrect Username or Password")
+            }
+        }
+
+        function startTimer()
+        {
+
+            timeLeft = 60
+
+            clearInterval(timer)
+
+            timer = setInterval(function()
+            {
+
+                let minutes = Math.floor(timeLeft / 60)
+                let seconds = timeLeft % 60
+
+                document.getElementById("timer").innerHTML =
+                String(minutes).padStart(2,'0') + ":" +
+                String(seconds).padStart(2,'0')
+
+                if(timeLeft <= 0)
+                {
+                    clearInterval(timer)
+                    alert("OTP Expired!")
+                    generatedOTP = null
+                }
+
+                timeLeft--
+
+            },1000)
+        }
+
+        function verifyOTP()
+        {
+
+            let enteredOTP = document.getElementById("otpInput").value
+
+            if(generatedOTP == null)
+            {
+                alert("OTP Expired. Please Login Again.")
+            }
+            else if(enteredOTP == generatedOTP)
+            {
+                clearInterval(timer)
+                alert("OTP Verified Successfully")
+            }
+            else
+            {
+                alert("Invalid OTP")
+            }
+        }
+    </script>
+
+</body>
+</html>

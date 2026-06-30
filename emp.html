@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Greeting</title>
+</head>
+<body>
+
+<script>
+var empno = prompt("Enter Employee Number:");
+var empname = prompt("Enter Employee Name:");
+var timing = Number(prompt("Enter Time (Example: 10.30)"));
+var message;
+
+if(timing<12)
+{
+    message = "Good Morning";
+}
+else if(timing<17)
+{
+    message = "Good Afternoon";
+}
+else if(timing<19)
+{
+    message = "Good Evening";
+}
+else
+{
+    message="Good Night"
+}
+
+document.write("Empno : " + empno + "<br>");
+document.write("Empname : " + empname + "<br>");
+document.write("Timing : " + timing + "<br><br>");
+document.write("Hello " + empname + ", " + message);
+
+</script>
+
+</body>
+</html>

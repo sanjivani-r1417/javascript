@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Amazon Lite</h1>
+    <label for="">Enter The Product Price</label>
+    <input  type="number" name="" id="price">
+    <br><br>
+
+    <label for="">Enter The Product Quntity</label>
+    <input  type="number" name=""  id="qn">
+    <br><br>
+
+    <button onclick="getBill()">Calculate Bill</button>
+    <br><br>
+
+    <button onclick="getDiscount1()">Apply 10% Discount</button>
+    <button onclick="getDiscount2()">Apply 20% Discount</button>
+    <button onclick="getDiscount3()">Apply 30% Discount</button>
+
+    <h2 id="result"></h2>
+
+    <script>
+        var price=document.getElementById("price")
+        var qn=document.getElementById("qn")
+        var result=document.getElementById("result")
+        let totalBill=0
+        let discount=""
+
+          function getBill()
+          {
+             totalBill=(price.value)*(qn.value)
+        
+             result.innerHTML="totalBill:  "+totalBill
+          }
+
+        function getDiscount1()
+        {
+            if(totalBill>1000)
+            {
+                discount=totalBill*0.10
+                result.innerHTML="total Bill"+totalBi
+                ll+
+                                "<br>Discount 10%:"+discount+   
+                                "<br>Final Bill:"+(totalBill-discount)+
+                                "<br><button>Proceed To Pay</button>"
+            }
+            else
+            {
+                alert("Add item worth in"+totalBill+"add to your cart")
+            }
+        }
+
+        function getDiscount2()
+        {
+            let Discount
+            if(totalBill>2000)
+            {
+                discount=totalBill*0.20
+                result.innerHTML="total Bill"+totalBill+
+                "<br>Discount 20%:"+discount+
+                "<br>Final Bill:"+(totalBill-discount)+
+                "<br><button><Proceed To Pay</button>"
+
+            }
+            else
+            {
+                alert("Add item worth in"+totalBill+"add to your cart")
+            }
+        }
+
+        function getDiscount3()
+        {
+            let Discount
+            if(totalBill>3000)
+            {
+                discount=totalBill*0.30
+                result.innerHTML="total Bill"+totalBill+
+                "<br>Discount 30%:"+discount+
+                "<br>Final Bill"+(totalBill-discount)+
+                "<br><button><Proceed To Pay</button>"
+
+            }
+            else
+            {
+                alert("Add item worth in"+totalBill+"add to your cart")
+            }
+        }
+    </script>
+</body>
+</html>

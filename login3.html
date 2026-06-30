@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login System</title>
+</head>
+<body>
+
+    <h2>Login Page</h2>
+
+    Username:
+    <input type="text" id="username"><br><br>
+
+    Password:
+    <input type="password" id="password"><br><br>
+
+    <button onclick="login()">Login</button>
+    <button onclick="verify()">Verify</button>
+
+    <p id="msg"></p>
+
+    <script>
+        let attempts = 3;
+
+        function login() {
+            let user = document.getElementById("username").value;
+            let pass = document.getElementById("password").value;
+
+            if (user === "admin" && pass === "1234") {
+                document.getElementById("msg").innerHTML =
+                    "Login Successfully!";
+            } else {
+                attempts--;
+
+                if (attempts > 0) {
+                    document.getElementById("msg").innerHTML =
+                        "Wrong Username or Password. Attempts Left: " + attempts;
+                } else {
+                    document.getElementById("msg").innerHTML =
+                        "No Attempts Left! Click Verify Button.";
+                }
+            }
+        }
+
+        function verify() {
+            if (attempts <= 0) {
+                let info = prompt(
+                    "Enter your Phone Number or Email for password recovery:"
+                );
+
+                if (info) {
+                    alert("Verification request sent to: " + info);
+                }
+            } else {
+                alert("You still have login attempts remaining.");
+            }
+        }
+    </script>
+
+</body>
+</html>
